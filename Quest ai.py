@@ -1,3 +1,4 @@
+import requests 
 import streamlit as st
 import random, re, datetime
 from difflib import get_close_matches
