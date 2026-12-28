@@ -102,3 +102,6 @@ if audio:
             st.rerun()
     except:
         st.error("Didn't hear clear, try again")
+if st.session_state.chat and st.session_state.get("spoken") != st.session_state.chat[-1][1]:
+    st.session_state.spoken = st.session_state.chat[-1][1]
+    components.html(f"<script>speechSynthesis.speak(new SpeechSynthesisUtterance({st.session_state.chat[-1][1]!r}))</script>", height=0)
