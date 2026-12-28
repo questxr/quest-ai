@@ -106,3 +106,8 @@ if audio:
 if st.session_state.chat and st.session_state.get("spoken") != st.session_state.chat[-1][1]:
     st.session_state.spoken = st.session_state.chat[-1][1]
     components.html(f"<script>speechSynthesis.speak(new SpeechSynthesisUtterance({st.session_state.chat[-1][1]!r}))</script>", height=0)
+st.divider()
+st.subheader("🖼️ Generate Image")
+img_prompt = st.text_input("Describe image", key="img_prompt")
+if st.button("Generate 🎨") and img_prompt:
+    st.image("https://image.pollinations.ai/prompt/" + img_prompt.replace(" ", "%20"), caption=img_prompt)
