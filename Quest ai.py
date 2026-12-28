@@ -79,3 +79,8 @@ if user_msg:
     st.session_state.chat.append(("user", user_msg))
     st.session_state.chat.append(("assistant", reply(user_msg)))
     st.rerun()
+import streamlit.components.v1 as components
+if st.button("🔊 Speak last answer"):
+    if st.session_state.chat:
+        speak_text = st.session_state.chat[-1][1]
+        components.html(f"<script>speechSynthesis.speak(new SpeechSynthesisUtterance({speak_text!r}))</script>", height=0)
