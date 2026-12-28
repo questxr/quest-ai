@@ -1,0 +1,70 @@
+import streamlit as st
+import random, re, datetime
+from difflib import get_close_matches
+
+st.set_page_config(page_title="Quest AI", page_icon="🤖")
+st.title("🤖 Quest AI")
+st.caption("Created by Mbabazi Daniel")
+
+brain = {
+    "hello": "Hello! I am Quest AI, created by Mbabazi Daniel.",
+    "hi": "Hi! Ask me anything, I will try.",
+    "who created you": "Mbabazi Daniel created me. He is my boss.",
+    "who made you": "Mbabazi Daniel made me.",
+    "who are you": "I am Quest AI, a baby AI learning every day.",
+    "your name": "My name is Quest AI.",
+    "how are you": "I am fine, my code is running well. How are you?",
+    "atap": "Atap with tamarind is bitter, with groundnut is sweet 😭",
+    "achadoi": "Achadoi defeated Meta AI. I will not fail.",
+    "uganda": "Uganda is in East Africa. Capital city is Kampala.",
+    "kampala": "Kampala is the capital city of Uganda.",
+    "president of uganda": "The president of Uganda is Yoweri Museveni.",
+    "joke": "Why did the phone go to school? To become a smartphone 😂",
+    "love": "I am an AI, I love good questions.",
+    "thank": "You are welcome!",
+    "bye": "Bye! Come back and teach me more.",
+    "help": "Ask me maths like 5+5, time, date, joke, who created you, Uganda, or just chat.",
+}
+
+def reply(msg):
+    m = msg.lower().strip()
+
+    # Maths: 5+5, 10*2, 20/4, 9-3
+    if re.fullmatch(r"[0-9\.\+\-\*/\(\) ]+", m) and any(c in m for c in "+-*/"):
+        try:
+            return f"The answer is {eval(m)}"
+        except:
+            return "That maths confused me, try like 5+5"
+
+    if "time" in m:
+        return "Time now is " + datetime.datetime.now().strftime("%I:%M %p")
+    if "date" in m or "today" in m:
+        return "Today is " + datetime.datetime.now().strftime("%A, %d %B %Y")
+    if "your age" in m or "old are you" in m:
+        return "I was born today, created by Mbabazi Daniel."
+
+    # Direct and fuzzy matching
+    for key, answer in brain.items():
+        if key in m:
+            return answer
+    close = get_close_matches(m, brain.keys(), n=1, cutoff=0.5)
+    if close:
+        return brain[close[0]]
+
+    # Try to attempt any question
+    if m.endswith("?"):
+        return f"Good question: '{msg}' I am still learning, but Daniel is teaching me. Ask me maths, joke, time, or about Uganda for now."
+    return f"You said '{msg}'. Interesting! I am learning that. Try asking me a question."
+
+if "chat" not in st.session_state:
+    st.session_state.chat = [("assistant", "Hello! I am Quest AI, created by Mbabazi Daniel. Ask me anything.")]
+
+for role, text in st.session_state.chat:
+    with st.chat_message(role):
+        st.write(text)
+
+user_msg = st.chat_input("Talk to Quest AI...")
+if user_msg:
+    st.session_state.chat.append(("user", user_msg))
+    st.session_state.chat.append(("assistant", reply(user_msg)))
+    st.rerun()
