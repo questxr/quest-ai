@@ -84,3 +84,15 @@ if st.button("🔊 Speak last answer"):
     if st.session_state.chat:
         speak_text = st.session_state.chat[-1][1]
         components.html(f"<script>speechSynthesis.speak(new SpeechSynthesisUtterance({speak_text!r}))</script>", height=0)
+st.divider()
+audio = st.audio_input("🎤 Talk to Quest AI")
+if audio:
+    import speech_recognition as sr
+    r = sr.Recognizer()
+    with sr.AudioFile(audio) as source:
+        data = r.record(source)
+    try:
+        voice_text = r.recognize_google(data)
+        st.success(f"You said: {voice_text}")
+    except:
+        st.error("Didn't hear clear, try again")
