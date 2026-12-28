@@ -51,7 +51,14 @@ def reply(msg):
     return f"You said '{msg}'. Interesting! I am learning that. Try asking me a question."
 
 def speak(text):
-    components.html(f"<script>speechSynthesis.speak(new SpeechSynthesisUtterance({text!r}))</script>", height=0)
+    try:
+        from gtts import gTTS
+        import io
+        buf = io.BytesIO()
+        gTTS(text).write_to_fp(buf)
+        st.audio(buf.getvalue(), format="audio/mp3", autoplay=True)
+    except:
+        pass
 
 if "chat" not in st.session_state:
     st.session_state.chat = [("assistant", "Hello! I am Quest AI, created by Mbabazi Daniel. Ask me anything.")]
