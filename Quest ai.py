@@ -93,6 +93,12 @@ if audio:
         data = r.record(source)
     try:
         voice_text = r.recognize_google(data)
-        st.success(f"You said: {voice_text}")
+            st.success(f"You said: {voice_text}")
+        if st.session_state.get("last_voice") != voice_text:
+            st.session_state.last_voice = voice_text
+            answer = reply(voice_text)
+            st.session_state.chat.append(("user", voice_text))
+            st.session_state.chat.append(("assistant", answer))
+            st.rerun()
     except:
         st.error("Didn't hear clear, try again")
