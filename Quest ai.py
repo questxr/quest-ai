@@ -9,13 +9,14 @@ st.markdown("<style>.stApp{background:linear-gradient(180deg,#0f0c29,#302b63,#24
 st.sidebar.title("🤖 Quest AI")
 st.sidebar.write("Created by Mbabazi Daniel 🇺🇬")
 st.sidebar.write("Ask me anything!")
-uploaded_file = st.file_uploader("📎 Attach file", type=["png", "jpg", "jpeg", "pdf", "txt"])
-if uploaded_file:
-    st.success(f"File received: {uploaded_file.name}")
-photo = st.camera_input("📷 Take photo")
-if photo:
-    st.image(photo, caption="Your photo")
-
+if st.toggle("📎 Attach file"):
+    uploaded_file = st.file_uploader("Choose file", type=["png", "jpg", "jpeg", "pdf", "txt"])
+    if uploaded_file:
+        st.success(f"File received: {uploaded_file.name}")
+if st.toggle("📷 Camera"):
+    photo = st.camera_input("Take photo")
+    if photo:
+        st.image(photo, caption="Your photo")
 brain = {
     "hello": "Hello! I am Quest AI, created by Mbabazi Daniel.",
     "hi": "Hi! Ask me anything, I will try.",
