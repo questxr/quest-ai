@@ -2,8 +2,9 @@ import streamlit as st
 import random, re, datetime
 from difflib import get_close_matches
 
-st.set_page_config(page_title="Quest AI", page_icon="🤖")
-st.title("🤖 Quest AI")
+st.set_page_config(page_title="Quest AI", page_icon="🤖") 
+st.markdown("<div style='text-align:center;font-size:80px'>⚡</div><h1 style='text-align:center;color:#00e5ff'>QUEST AI</h1>", unsafe_allow_html=True)
+#st.title("🤖 Quest AI")
 st.caption("Created by Mbabazi Daniel")      
 st.markdown("<style>.stApp{background:linear-gradient(180deg,#0f0c29,#302b63,#24243e);} h1,h2,h3,p{color:white !important;}</style>", unsafe_allow_html=True)
 st.sidebar.title("🤖 Quest AI")
