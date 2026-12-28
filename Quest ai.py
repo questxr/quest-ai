@@ -111,3 +111,7 @@ st.subheader("🖼️ Generate Image")
 img_prompt = st.text_input("Describe image", key="img_prompt")
 if st.button("Generate 🎨") and img_prompt:
     st.image("https://image.pollinations.ai/prompt/" + img_prompt.replace(" ", "%20"), caption=img_prompt)
+if st.button("📥 Prepare Download") and img_prompt:
+    st.session_state.img_data = requests.get("https://image.pollinations.ai/prompt/" + img_prompt.replace(" ", "%20")).content
+if st.session_state.get("img_data"):
+    st.download_button("Download Image 📥", st.session_state.img_data, "quest-ai.jpg", "image/jpeg")
