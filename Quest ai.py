@@ -93,7 +93,7 @@ if audio:
         data = r.record(source)
     try:
         voice_text = r.recognize_google(data)
-            st.success(f"You said: {voice_text}")
+        st.success(f"You said: {voice_text}")
         if st.session_state.get("last_voice") != voice_text:
             st.session_state.last_voice = voice_text
             answer = reply(voice_text)
