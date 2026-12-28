@@ -4,7 +4,11 @@ from difflib import get_close_matches
 
 st.set_page_config(page_title="Quest AI", page_icon="🤖")
 st.title("🤖 Quest AI")
-st.caption("Created by Mbabazi Daniel")
+st.caption("Created by Mbabazi Daniel")      
+st.markdown("<style>.stApp{background:linear-gradient(180deg,#0f0c29,#302b63,#24243e);} h1,h2,h3,p{color:white !important;}</style>", unsafe_allow_html=True)
+st.sidebar.title("🤖 Quest AI")
+st.sidebar.write("Created by Mbabazi Daniel 🇺🇬")
+st.sidebar.write("Ask me anything!")
 
 brain = {
     "hello": "Hello! I am Quest AI, created by Mbabazi Daniel.",
