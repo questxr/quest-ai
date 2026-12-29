@@ -37,7 +37,7 @@ def gemini_reply(msg):
     try:
         client=genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
         prompt=f"You are Quest AI, created by Mbabazi Daniel from Uganda. Be friendly, smart and clear. Answer in same language as user.\nUser: {msg}"
-        return client.models.generate_content(model="gemini-4-hydrogen",contents=prompt).text
+        return client.models.generate_content(model="gemini-3.5-flash-lite",contents=prompt).text
     except Exception as e:
         return f"Gemini error boss: {e}"
 
