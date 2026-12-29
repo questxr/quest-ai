@@ -186,7 +186,7 @@ elif menu == "Voice":
             except Exception as e:
                 st.error("Mic error: " + str(e))
 elif menu == "downloads":
-     chat = "\n\n".join([role + ": " + str(text) for role, text in st.session_state.get("chat", [])])  
+    chat = "\n\n".join([role + ": " + str(text) for role, text in st.session_state.get("chat", [])])  
     if chat:
         st.download_button("⬇️ Download Chat", chat, "quest-chat.txt")
     if st.session_state.get("pdf_text"):
