@@ -64,8 +64,7 @@ if "chat" not in st.session_state:
 st.sidebar.markdown("<div style='text-align:center;font-size:55px'>⚡</div>",unsafe_allow_html=True)
 st.sidebar.title("Quest AI")
 st.sidebar.caption("Created by Mbabazi Daniel 🇺🇬")
-page=st.sidebar.radio("Menu",["💬 Chat","🎨 Create Image","📎 Attach / Camera"])
-if st.sidebar.button("🗑️ Clear chat"):
+page = st.sidebar.radio("Menu", ["💬 Chat", "🎨 Create Image", "📎 Attach / Camera", "🧹 Clear chat", "🖼️ Images", "📚 Library", "🎨 Customize", "📁 Projects", "🌐 Remote", "🧭 Explore"])
     st.session_state.chat=[("assistant","Hello! I am Quest AI. Ask me anything.")]; st.rerun()
 
 st.markdown("<h1 style='text-align:center;color:#00e5ff'>⚡ QUEST AI</h1>",unsafe_allow_html=True)
