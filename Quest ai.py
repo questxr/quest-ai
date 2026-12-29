@@ -77,7 +77,8 @@ def speak(text):
 st.sidebar.markdown("<div style='text-align:center;font-size:55px'>⚡</div>",unsafe_allow_html=True)
 st.sidebar.title("Quest AI")
 st.sidebar.caption("Created by Mbabazi Daniel 🇺🇬")
-page=st.sidebar.radio("Menu",["💬 Chat","🎨 Create Image","📎 Attach / Camera","🧹 Clear chat","🖼️ Images","📚 Library","🎨 Customize","📁 Projects","🌐 Remote","🧭 Explore","🧠 Memory","🔗 Cross-App","🔐 Truth Lock","🧪 Sandbox","🏗️ App Builder"])
+page=st.sidebar.radio("Menu",["💬 Chat","🎨 Create Image","📎 Attach / Camera","🧹 Clear chat","🖼️ Images","📚 Library","🎨 Customize","📁 Projects","🌐 Remote","🧭 Explore","🧠 Memory","🔗 Cross-App","🔐 Truth Lock","🧪 Sandbox","🏗️ App Builder,"🎙️ Voice","📄 Make PDF",])
+st.markdown("<style>.stSpinner>div{border-top-color:#00ff66!important}.stSpinner p{color:#00ff66!important;font-weight:bold}</style>",unsafe_allow_html=True)
 voice=st.sidebar.checkbox("🔊 Voice replies")
 if st.session_state.memory: st.sidebar.write("🧠",st.session_state.memory)
 
