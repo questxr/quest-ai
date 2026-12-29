@@ -91,7 +91,7 @@ st.caption("Created by Mbabazi Daniel")
 if page=="💬 Chat":
     for role,text in st.session_state.chat:
         with st.chat_message(role): st.write(text)
-    msg=st.chat_input("Ask Quest AI anything...")
+   exec("audio=st.audio_input('Tap mic talk boss')\nif audio and st.button('Send voice'):\n client=genai.Client(api_key=st.secrets['GEMINI_API_KEY'])\n from google.genai import types\n part=types.Part.from_bytes(data=audio.getvalue(),mime_type='audio/wav')\n ans=client.models.generate_content(model='gemini-3.5-flash-lite',contents=['Transcribe then answer as Quest AI',part]).text\n st.write(ans)") msg=st.chat_input("Ask Quest AI anything...")
     if msg:
         st.session_state.chat.append(("user",msg))
         ans=reply(msg)
