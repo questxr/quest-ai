@@ -170,7 +170,7 @@ elif menu == "🏗️ App Builder":
 
 elif menu == "Voice":
     audio = st.audio_input("Tap mic, talk boss")
-       up = st.file_uploader("Or upload voice note", type=["mp3","wav","m4a","ogg","webm"])
+    up = st.file_uploader("Or upload voice note", type=["mp3","wav","m4a","ogg","webm"])
     if up and not audio:
         audio = up
     if audio:
