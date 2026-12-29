@@ -36,7 +36,8 @@ brain={
 def gemini_reply(msg):
     try:
         client=genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
-        prompt=f"You are Quest AI, created by Mbabazi Daniel from Uganda. Be friendly, smart and clear. Answer in same language as user.\nUser: {msg} Never introduce yourself unless asked who you are. Answer the question directly, step by step, show working for maths and physics."
+     history=" ".join([f"{r}: {t}" for r,t in st.session_state.get("chat",[])[-10:]])  
+     prompt=f"You are Quest AI, created by Mbabazi Daniel from Uganda. Be friendly, smart and clear. Answer in same language as user.\nPrevious chat: {history}\nUser: {msg} Never introduce yourself unless asked who you are. Answer the question directly, step by step, show working for maths and physics."
         return client.models.generate_content(model="gemini-3.5-flash-lite",contents=prompt).text
     except Exception as e:
         return f"Gemini error boss: {e}"
