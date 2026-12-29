@@ -65,7 +65,9 @@ st.sidebar.markdown("<div style='text-align:center;font-size:55px'>⚡</div>",un
 st.sidebar.title("Quest AI")
 st.sidebar.caption("Created by Mbabazi Daniel 🇺🇬")
 page = st.sidebar.radio("Menu", ["💬 Chat", "🎨 Create Image", "📎 Attach / Camera", "🧹 Clear chat", "🖼️ Images", "📚 Library", "🎨 Customize", "📁 Projects", "🌐 Remote", "🧭 Explore"])
-    st.session_state.chat=[("assistant","Hello! I am Quest AI. Ask me anything.")]; st.rerun()
+if page == "🧹 Clear chat":
+    st.session_state.chat = [("assistant", "Hello! I am Quest AI, created by Mbabazi Daniel. Ask me anything.")]
+    st.rerun()
 
 st.markdown("<h1 style='text-align:center;color:#00e5ff'>⚡ QUEST AI</h1>",unsafe_allow_html=True)
 st.caption("Created by Mbabazi Daniel")
