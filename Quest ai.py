@@ -116,4 +116,43 @@ elif menu == "🔗 Cross-App":
     st.link_button("WhatsApp", "https://wa.me")
     st.link_button("YouTube", "https://youtube.com")
     st.link_button("Google", "https://google.com")
-    st.download_button("Export chat", "\n".join(a + ": " + b for a
+    st.download_button("Export chat", "\n".join(a + ": " + b for a, b in st.session_state.chat), "chat.txt")
+
+elif menu == "🔐 Truth Lock":
+    claim = st.text_input("Check claim")
+    if st.button("Verify") and claim:
+        st.write(ask("Fact-check strictly. Say TRUE, FALSE or UNSURE, with reasons: " + claim))
+
+elif menu == "🧪 Sandbox":
+    code = st.text_area("Python code", "print('Hello boss')")
+    if st.button("Run"):
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                exec(code, {})
+            st.code(out.getvalue() or "Done")
+        except Exception as e:
+            st.error(str(e))
+
+elif menu == "🏗️ App Builder":
+    idea = st.text_input("App idea")
+    if st.button("Build") and idea:
+        code = ask("Write full Streamlit Python code only for: " + idea)
+        st.code(code, language="python")
+        st.download_button("Download app.py", code, "app.py")
+
+elif menu == "Voice":
+    audio = st.audio_input("Tap mic, talk boss")
+    if audio and st.button("Send voice"):
+        part = types.Part.from_bytes(data=audio.getvalue(), mime_type="audio/wav")
+        ans = client.models.generate_content(model=MODEL, contents=["Transcribe then answer as Quest AI", part]).text
+        st.write(ans)
+        if voice_replies:
+            speak(ans)
+
+elif menu == "Make PDF":
+    topic = st.text_input("PDF topic")
+    if st.button("Make PDF") and topic:
+        text = ask("Write clear document about: " + topic)
+        st.write(text)
+        st.download_button("Download PDF", make_pdf(text), "quest.pdf", "application/pdf")
