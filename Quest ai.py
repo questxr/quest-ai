@@ -202,6 +202,6 @@ elif menu == "Make PDF":
         text = ask("Write clear document about: " + topic)
         st.write(text)            
         st.session_state.pdf_text = text
-        st.download_button("Download PDF", make_pdf(text), "quest.pdf" "application/pdf")
+        st.download_button("Download PDF", make_pdf(text), "quest.pdf", "application/pdf")
     if st.session_state.get("pdf_text"):
         st.download_button("⬇️ Save PDF", make_pdf(st.session_state.pdf_text), "quest.pdf","application/pdf")
