@@ -65,7 +65,7 @@ def make_pdf(text):
     pdf = f"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n4 0 obj<</Length {len(content)}>>stream\n{content}\nendstream endobj\n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\ntrailer<</Root 1 0 R>>%%EOF"
     return pdf.encode("latin-1")
 
-menu = st.sidebar.radio("Menu", ["💬 Chat", "🎨 Create Image", "📎 Attach / Camera", "🧹 Clear chat", "🖼️ Images", "📚 Library", "🎨 Customize", "📁 Projects", "🌐 Remote", "🧭 Explore", "🧠 Memory", "🔗 Cross-App", "🔐 Truth Lock", "🧪 Sandbox", "🏗️ App Builder", "Voice", "Make PDF"])
+menu = st.sidebar.radio("Menu", ["💬 Chat", "🎨 Create Image", "📎 Attach / Camera", "🧹 Clear chat", "🖼️ Images", "📚 Library", "🎨 Customize", "📁 Projects", "🌐 Remote", "🧭 Explore", "🧠 Memory", "🔗 Cross-App", "🔐 Truth Lock", "🧪 Sandbox", "🏗️ App Builder", "Voice", "Make PDF","downloads"])
 voice_replies = st.sidebar.checkbox("🔊 Voice replies")
 
 if menu == "💬 Chat":
