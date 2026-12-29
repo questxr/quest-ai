@@ -7,12 +7,34 @@ st.set_page_config(page_title="Quest AI", page_icon="🤖", layout="wide")
 client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 MODEL = "gemini-3.5-flash-lite"
 
-for k, v in {"chat": [], "images": [], "library": [], "projects": [], "memory": [], "color": "#7c3aed", "name": "Quest AI"}.items():
+for k, v in {"chat": [], "images": [], "library": [], "projects": [], "memory": [], "color": "#00e5ff", "name": "Quest AI"}.items():
     if k not in st.session_state:
         st.session_state[k] = v
 
-st.markdown(f"<style>.stApp{{background:linear-gradient(135deg,#050816,#1b0533)}} h1{{color:white;text-shadow:0 0 20px {st.session_state.color}}}</style>", unsafe_allow_html=True)
-st.title("⚡ " + st.session_state.name)
+st.markdown("""
+<style>
+.stApp{
+background:
+radial-gradient(circle at 15% 20%, rgba(255,215,0,.8) 0 2px, transparent 3px),
+radial-gradient(circle at 85% 15%, rgba(0,229,255,.9) 0 2px, transparent 3px),
+radial-gradient(circle at 70% 80%, rgba(255,0,200,.8) 0 2px, transparent 3px),
+radial-gradient(circle at 25% 85%, white 0 1.5px, transparent 3px),
+radial-gradient(circle at 50% 40%, rgba(255,255,255,.95) 0 1px, transparent 2px),
+radial-gradient(circle at 90% 60%, gold 0 1.5px, transparent 3px),
+linear-gradient(135deg,#020617 0%,#0f172a 35%,#312e81 70%,#831843 100%);
+background-size:180px 180px,220px 220px,260px 260px,150px 150px,120px 120px,200px 200px,cover;
+background-attachment:fixed;
+animation:glitter 3s ease-in-out infinite alternate;
+}
+@keyframes glitter{from{filter:brightness(1)}to{filter:brightness(1.35)}}
+h1{color:white!important;text-shadow:0 0 12px #00e5ff,0 0 28px #ff00c8,0 0 45px gold}
+p,span,label{color:#f8fafc!important}
+[data-testid="stSidebar"]{background:linear-gradient(180deg,#020617,#1e1b4b,#500724)}
+.stButton>button{background:linear-gradient(90deg,#06b6d4,#d946ef,#f59e0b);color:white;border:0;border-radius:14px;font-weight:800;box-shadow:0 0 18px rgba(217,70,239,.7)}
+</style>
+""", unsafe_allow_html=True)
+
+st.title("⚡ " + st.session_state.name + " ✨")
 st.write("Created by Mbabazi Daniel 🇺🇬")
 
 def ask(prompt):
