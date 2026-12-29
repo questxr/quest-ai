@@ -186,22 +186,10 @@ elif menu == "Voice":
             except Exception as e:
                 st.error("Mic error: " + str(e))
 elif menu == "downloads":
-    chat = "\n\n".join([role + ": " + str(text) for role, text in st.session_state.get("chat", [])])  
+    chat = "\n\n".join([role + ": " + str(text) for role, text in st.session_state.get("chat", [])])
     if chat:
-        st.download_button("⬇️ Download Chat", chat, "quest-chat.txt")
+        st.download_button("Download Chat", chat, "quest-chat.txt")
     if st.session_state.get("pdf_text"):
-        st.download_button("⬇️ Download PDF", make_pdf(st.session_state.pdf_text), "quest.pdf","application/pdf")                                                                  if st.session_state.get("last_image"):
-        st.download_button("⬇️ Download Image", st.session_state.last_image, "quest.png", "image/png")
-    if st.session_state.get("app_code"):
-        st.download_button("⬇️ Download App Code", st.session_state.app_code, "app.py")
+        st.download_button("Download PDF", make_pdf(st.session_state.pdf_text), "quest.pdf", "application/pdf")
     if not chat:
         st.info("Chat first boss, downloads appear here")
-elif menu == "Make PDF":
-    topic = st.text_input("PDF topic")
-    if st.button("Make PDF") and topic:
-        text = ask("Write clear document about: " + topic)
-        st.write(text)            
-        st.session_state.pdf_text = text
-        st.download_button("Download PDF", make_pdf(text), "quest.pdf", "application/pdf")
-    if st.session_state.get("pdf_text"):
-        st.download_button("⬇️ Save PDF", make_pdf(st.session_state.pdf_text), "quest.pdf","application/pdf")
