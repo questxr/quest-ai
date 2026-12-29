@@ -101,13 +101,7 @@ elif page=="🎨 Create Image":
     st.subheader("🎨 Generate Image")
     p=st.text_input("Describe image",key="img_prompt")
     if st.button("Generate 🎨") and p:
-        st.session_state.img_url="https://image.pollinations.ai/prompt/"+quote(p)
-    if st.session_state.get("img_url"):
-        st.image(st.session_state.img_url,caption=p)
-        if st.button("📥 Prepare Download"):
-            st.session_state.img_data=requests.get(st.session_state.img_url).content
-    if st.session_state.get("img_data"):
-        st.download_button("Download Image 📥",st.session_state.img_data,"quest-ai.jpg","image/jpeg")
+        st.session_state.img_url="https:// 📥",st.session_state.img_data,"quest-ai.jpg","image/jpeg")
 
 else:
     st.subheader("📎 Attach / Camera")
