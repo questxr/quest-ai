@@ -169,12 +169,18 @@ elif menu == "🏗️ App Builder":
 
 elif menu == "Voice":
     audio = st.audio_input("Tap mic, talk boss")
-    if audio and st.button("Send voice"):
-        part = types.Part.from_bytes(data=audio.getvalue(), mime_type="audio/wav")
-        ans = client.models.generate_content(model=MODEL, contents=["Transcribe then answer as Quest AI", part]).text
-        st.write(ans)
-        if voice_replies:
-            speak(ans)
+    if audio:
+        st.audio(audio)
+        if st.button("Send voice"):
+            try:
+                mime = getattr(audio, "type", None) or "audio/webm"
+                part = types.Part.from_bytes(data=audio.getvalue(), mime_type=mime)
+                ans = client.models.generate_content(model=MODEL, contents=["Transcribe my voice, then answer as Quest AI", part]).text
+                st.write(ans)
+                if voice_replies:
+                    speak(ans)
+            except Exception as e:
+                st.error("Mic error: " + str(e))
 
 elif menu == "Make PDF":
     topic = st.text_input("PDF topic")
