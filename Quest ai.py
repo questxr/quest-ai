@@ -35,7 +35,8 @@ p,span,label{{color:#f8fafc!important;font-size:18px!important;font-weight:600!i
 [data-testid="stSidebar"]{{background:linear-gradient(180deg,#020617,#0f172a 60%,#1e1033);border-right:1px solid #155e75}}
 button,.stButton>button,.stDownloadButton>button,[data-testid="stLinkButton"] a{{background:linear-gradient(90deg,#d946ef,#ec4899)!important;color:white!important;border:0!important;border-radius:18px!important;padding:14px 24px!important;font-size:18px!important;font-weight:900!important;box-shadow:0 0 22px rgba(217,70,239,.75)!important;opacity:1!important}}
 input,textarea,[data-baseweb="input"],[data-baseweb="textarea"]{{background:#0f172a!important;color:white!important;border:2px solid #22d3ee!important;border-radius:16px!important}}
-[data-testid="stChatMessage"]{{background:rgba(15,23,42,.94)!important;border:2px solid #22d3ee;border-radius:22px;padding:14px}}
+[data-testid="stChatMessage"]{{background:rgba(15,23,42,.94)!important;border:2px solid #22d3ee;border-radius:22px;padding:14px}}[data-testid="stAudioInput"] button{{background:white!important;color:black!important;box-shadow:none!important;padding:10px!important}}
+[data-testid="stAudioInput"] *{{color:black!important;fill:black!important}}
 </style>
 """, unsafe_allow_html=True)
 st.title("⚡ " + st.session_state.name)
