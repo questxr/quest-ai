@@ -10,8 +10,34 @@ MODEL = "gemini-3.5-flash-lite"
 for k, v in {"chat": [], "images": [], "library": [], "projects": [], "memory": [], "color": "#7c3aed", "name": "Quest AI"}.items():
     if k not in st.session_state:
         st.session_state[k] = v
-
-st.markdown(f"<style>.stApp{{background:linear-gradient(135deg,#050816,#1b0533)}} h1{{color:white;text-shadow:0 0 20px {st.session_state.color}}}</style>", unsafe_allow_html=True)
+st.markdown(f"""
+<style>
+.stApp{{
+background:
+radial-gradient(circle,rgba(255,215,0,.95) 1px,transparent 1.8px),
+radial-gradient(circle,rgba(34,211,238,.95) 1px,transparent 1.8px),
+radial-gradient(circle,rgba(255,255,255,.9) .8px,transparent 1.5px),
+radial-gradient(circle at 80% 0%,#4c1d95 0,transparent 38%),
+radial-gradient(circle at 10% 90%,#0e7490 0,transparent 34%),
+linear-gradient(135deg,#020617,#111827 45%,#1b0533);
+background-size:130px 130px,190px 190px,90px 90px,cover,cover,cover;
+background-attachment:fixed;
+animation:glitter 4s ease-in-out infinite alternate;
+}}
+@keyframes glitter{{from{{filter:brightness(1)}}to{{filter:brightness(1.28)}}}}
+.stApp::before{{content:"";position:fixed;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.38),transparent 65%);top:-170px;right:-120px;animation:move1 9s ease-in-out infinite alternate;pointer-events:none;z-index:0}}
+.stApp::after{{content:"";position:fixed;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(217,70,239,.34),transparent 65%);bottom:-180px;left:-120px;animation:move2 11s ease-in-out infinite alternate;pointer-events:none;z-index:0}}
+@keyframes move1{{from{{transform:translate(0,0) scale(1)}}to{{transform:translate(-95px,75px) scale(1.18)}}}}
+@keyframes move2{{from{{transform:translate(0,0) scale(1.1)}}to{{transform:translate(105px,-85px) scale(.92)}}}}
+.block-container{{position:relative;z-index:2}}
+h1{{color:white!important;font-size:58px!important;font-weight:900!important;text-shadow:0 0 18px #38bdf8,0 0 42px {st.session_state.color}}}
+p,span,label{{color:#f8fafc!important;font-size:18px!important;font-weight:600!important}}
+[data-testid="stSidebar"]{{background:linear-gradient(180deg,#020617,#0f172a 60%,#1e1033);border-right:1px solid #155e75}}
+button,.stButton>button,.stDownloadButton>button,[data-testid="stLinkButton"] a{{background:linear-gradient(90deg,#d946ef,#ec4899)!important;color:white!important;border:0!important;border-radius:18px!important;padding:14px 24px!important;font-size:18px!important;font-weight:900!important;box-shadow:0 0 22px rgba(217,70,239,.75)!important;opacity:1!important}}
+input,textarea,[data-baseweb="input"],[data-baseweb="textarea"]{{background:#0f172a!important;color:white!important;border:2px solid #22d3ee!important;border-radius:16px!important}}
+[data-testid="stChatMessage"]{{background:rgba(15,23,42,.94)!important;border:2px solid #22d3ee;border-radius:22px;padding:14px}}
+</style>
+""", unsafe_allow_html=True)
 st.title("⚡ " + st.session_state.name)
 st.write("Created by Mbabazi Daniel 🇺🇬")
 
