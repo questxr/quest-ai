@@ -44,7 +44,10 @@ st.write("Created by Mbabazi Daniel 🇺🇬")
 
 def ask(prompt):
     mem = "; ".join(st.session_state.memory)
-    return client.models.generate_content(model=MODEL, contents=f"You are Quest AI by Mbabazi Daniel. Memory: {mem}\n{prompt}").text
+    try:
+        return client.models.generate_content(model=MODEL, contents=f"You are Quest AI by Mbabazi Daniel. Memory: {mem}\n{prompt}").text
+    except Exception as e:
+        return "Gemini error: " + str(e)
 
 def speak(text):
     safe = text.replace("'", " ").replace("\n", " ")[:500]
