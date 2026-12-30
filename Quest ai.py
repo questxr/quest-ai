@@ -37,6 +37,7 @@ button,.stButton>button,.stDownloadButton>button,[data-testid="stLinkButton"] a{
 input,textarea,[data-baseweb="input"],[data-baseweb="textarea"]{{background:#0f172a!important;color:white!important;border:2px solid #22d3ee!important;border-radius:16px!important}}
 [data-testid="stChatMessage"]{{background:rgba(15,23,42,.94)!important;border:2px solid #22d3ee;border-radius:22px;padding:14px}}[data-testid="stAudioInput"] button{{background:white!important;color:black!important;box-shadow:none!important;padding:10px!important}}
 [data-testid="stAudioInput"] *{{color:black!important;fill:black!important}}
+*{{animation:none!important}}
 </style>
 """, unsafe_allow_html=True)
 st.title("⚡ " + st.session_state.name)
