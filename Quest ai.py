@@ -47,7 +47,7 @@ def ask(prompt):
     err = ""
     for m in ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]:
         try:
-            return client.models.generate_content(model=m, contents=f"You are Quest AI by Mbabazi Daniel. Memory: {mem}\n{prompt}").text
+            return client.models.generate_content(model=m, contents=f"You are Quest AI by Mbabazi Daniel. Memory: {mem}\n{prompt}").text + f"\n\n[{m}]"
         except Exception as e:
             err = str(e)
     return "All Gemini failed: " + err
