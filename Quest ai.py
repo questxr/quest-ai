@@ -79,8 +79,11 @@ if menu == "💬 Chat":
         with st.chat_message(role):
             st.write(text)
     msg = st.chat_input("Ask Quest AI anything...")
-    if msg:
-        ans = ask(msg)
+        if msg:
+        with st.chat_message("user"):
+            st.write(msg)
+        with st.spinner("Quest AI thinking..."):
+            ans = ask(msg)
         st.session_state.chat += [("user", msg), ("assistant", ans)]
         if voice_replies:
             speak(ans)
